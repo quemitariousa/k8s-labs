@@ -1,0 +1,35 @@
+replicaCount: 2
+
+image:
+  repository: harbor.k8s.labs.itmo.loc/public/flask-app
+  tag: v1.0
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 5000
+
+ingress:
+  enabled: true
+  className: public
+  host: flask.k8s.labs.itmo.loc
+  tls:
+    enabled: true
+    secretName: labs-tls-secret
+
+config:
+  redis:
+    host: redis-master.default.svc.cluster.local
+    port: 6379
+  qdrant:
+    host: qdrant.default.svc.cluster.local
+    port: 6333
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+

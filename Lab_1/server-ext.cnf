@@ -1,0 +1,10 @@
+subjectAltName = @alt_names
+extendedKeyUsage = serverAuth
+
+[alt_names]
+DNS.1 = *.k8s.labs.itmo.loc
+DNS.2 = k8s.labs.itmo.loc
+DNS.3 = *.mlflow.labs.itmo.loc
+DNS.4 = mlflow.labs.itmo.loc
+
+

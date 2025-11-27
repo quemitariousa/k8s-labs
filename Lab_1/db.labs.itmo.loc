@@ -1,0 +1,17 @@
+$TTL    604800
+@       IN      SOA     ns1.labs.itmo.loc. admin.labs.itmo.loc. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+; Name servers
+@       IN      NS      ns1.labs.itmo.loc.
+
+; A records
+ns1             IN      A       192.168.1.72
+mlflow          IN      A       192.168.1.152
+
+; Wildcard for k8s subdomain
+*.k8s           IN      A       192.168.1.72

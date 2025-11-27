@@ -1,0 +1,22 @@
+options {
+	directory "/var/cache/bind";
+
+	// Forwarders to public DNS servers
+	forwarders {
+		1.1.1.1;
+		8.8.8.8;
+	};
+
+	// Forward queries only if we cannot resolve them locally
+	forward first;
+
+	// Allow queries from any source
+	allow-query { any; };
+
+	// Enable DNS recursion
+	recursion yes;
+
+	// Listen on all interfaces
+	listen-on { any; };
+	listen-on-v6 { any; };
+};

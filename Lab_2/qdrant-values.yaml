@@ -1,0 +1,11 @@
+replicaCount: 1
+
+persistence:
+  enabled: true
+  storageClass: "microk8s-hostpath"
+  size: 2Gi
+
+config:
+  cluster:
+    enabled: false
+

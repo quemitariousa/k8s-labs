@@ -1,0 +1,25 @@
+[req]
+default_bits = 4096
+prompt = no
+default_md = sha256
+distinguished_name = dn
+req_extensions = v3_req
+
+[dn]
+C = RU
+ST = Saint-Petersburg
+L = Saint-Petersburg
+O = ITMO Labs
+OU = IT Department
+CN = *.k8s.labs.itmo.loc
+
+[v3_req]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = *.k8s.labs.itmo.loc
+DNS.2 = k8s.labs.itmo.loc
+DNS.3 = *.mlflow.labs.itmo.loc
+DNS.4 = mlflow.labs.itmo.loc
+
+

@@ -1,0 +1,47 @@
+expose:
+  type: ingress
+  tls:
+    enabled: true
+    certSource: secret
+    secret:
+      secretName: "labs-tls-secret"
+      notarySecretName: "labs-tls-secret"
+  ingress:
+    hosts:
+      core: harbor.k8s.labs.itmo.loc
+      notary: notary.k8s.labs.itmo.loc
+    className: public
+    annotations:
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+      nginx.ingress.kubernetes.io/proxy-body-size: "0"
+
+externalURL: https://harbor.k8s.labs.itmo.loc
+
+persistence:
+  enabled: true
+  resourcePolicy: "keep"
+  persistentVolumeClaim:
+    registry:
+      storageClass: "microk8s-hostpath"
+      size: 5Gi
+    chartmuseum:
+      storageClass: "microk8s-hostpath"
+      size: 5Gi
+    jobservice:
+      jobLog:
+        storageClass: "microk8s-hostpath"
+        size: 1Gi
+      scanDataExports:
+        storageClass: "microk8s-hostpath"
+        size: 1Gi
+    database:
+      storageClass: "microk8s-hostpath"
+      size: 1Gi
+    redis:
+      storageClass: "microk8s-hostpath"
+      size: 1Gi
+    trivy:
+      storageClass: "microk8s-hostpath"
+      size: 5Gi
+
+harborAdminPassword: "Harbor12345"

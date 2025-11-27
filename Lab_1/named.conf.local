@@ -1,0 +1,9 @@
+//
+// Do any local configuration here
+//
+
+
+zone "labs.itmo.loc" {
+    type master;
+    file "/etc/bind/zones/db.labs.itmo.loc";
+};

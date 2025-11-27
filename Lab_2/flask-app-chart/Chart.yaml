@@ -1,0 +1,7 @@
+apiVersion: v2
+name: flask-app
+description: Flask application with Redis and Qdrant integration
+type: application
+version: 1.0.0
+appVersion: "1.0"
+

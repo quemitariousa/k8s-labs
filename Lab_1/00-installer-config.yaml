@@ -1,0 +1,12 @@
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens18:
+      dhcp4: true
+      dhcp6: true
+      match:
+        macaddress: bc:24:11:f8:85:95
+      set-name: ens18
+      nameservers:
+        addresses: [192.168.1.72, 1.1.1.1]
+  version: 2
